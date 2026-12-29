@@ -14,7 +14,7 @@
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;
 
-  # --- Audio (also carries Vesktop screen share) ---
+  # --- Audio ---
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
