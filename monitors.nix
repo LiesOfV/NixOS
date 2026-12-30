@@ -1,6 +1,8 @@
-# Night light fix for two identical monitors (VIE WV24FHD144).
-# Each gets a copy of its EDID with a unique serial number.
-# This was written with specific monitors and ports in mind.
+# monitors.nix - monitor setup for GNOME (two VIE WV24FHD144)
+#
+# Night light fix: Mutter has trouble with two monitors sharing a serial,
+# so each gets a copy of its EDID with a unique one. Also sets the layout.
+# Written for these specific monitors and ports.
 
 { pkgs, ... }:
 
@@ -15,4 +17,53 @@ in
   hardware.display.edid.packages = [ patchedEdids ];
   hardware.display.outputs."DP-2".edid = "wv24fhd144-dp2.bin";
   hardware.display.outputs."HDMI-A-1".edid = "wv24fhd144-hdmi-a-1.bin";
+
+  # ---- Monitors ------------------------------------------------------
+  # Both at 120Hz, HDMI on the left and primary.
+  # The serials come from the patched EDIDs above.
+  # GNOME calls the port HDMI-1; the kernel calls it HDMI-A-1.
+  environment.etc."xdg/monitors.xml".text = ''
+    <monitors version="2">
+      <configuration>
+        <layoutmode>logical</layoutmode>
+        <logicalmonitor>
+          <x>1920</x>
+          <y>0</y>
+          <scale>1</scale>
+          <monitor>
+            <monitorspec>
+              <connector>DP-2</connector>
+              <vendor>VIE</vendor>
+              <product>WV24FHD144</product>
+              <serial>0x00000001</serial>
+            </monitorspec>
+            <mode>
+              <width>1920</width>
+              <height>1080</height>
+              <rate>120.000</rate>
+            </mode>
+          </monitor>
+        </logicalmonitor>
+        <logicalmonitor>
+          <x>0</x>
+          <y>0</y>
+          <scale>1</scale>
+          <primary>yes</primary>
+          <monitor>
+            <monitorspec>
+              <connector>HDMI-1</connector>
+              <vendor>VIE</vendor>
+              <product>WV24FHD144</product>
+              <serial>0x00000002</serial>
+            </monitorspec>
+            <mode>
+              <width>1920</width>
+              <height>1080</height>
+              <rate>120.000</rate>
+            </mode>
+          </monitor>
+        </logicalmonitor>
+      </configuration>
+    </monitors>
+  '';
 }
