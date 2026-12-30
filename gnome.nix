@@ -80,54 +80,6 @@ in
     }
   ];
 
-  # ---- Monitors ------------------------------------------------------
-  # Both at 120Hz, HDMI on the left and primary.
-  # The serials only match once the duplicate-EDID fix is in place.
-  environment.etc."xdg/monitors.xml".text = ''
-    <monitors version="2">
-      <configuration>
-        <layoutmode>logical</layoutmode>
-        <logicalmonitor>
-          <x>1920</x>
-          <y>0</y>
-          <scale>1</scale>
-          <monitor>
-            <monitorspec>
-              <connector>DP-2</connector>
-              <vendor>VIE</vendor>
-              <product>WV24FHD144</product>
-              <serial>0x00000001</serial>
-            </monitorspec>
-            <mode>
-              <width>1920</width>
-              <height>1080</height>
-              <rate>120.000</rate>
-            </mode>
-          </monitor>
-        </logicalmonitor>
-        <logicalmonitor>
-          <x>0</x>
-          <y>0</y>
-          <scale>1</scale>
-          <primary>yes</primary>
-          <monitor>
-            <monitorspec>
-              <connector>HDMI-1</connector>
-              <vendor>VIE</vendor>
-              <product>WV24FHD144</product>
-              <serial>0x00000002</serial>
-            </monitorspec>
-            <mode>
-              <width>1920</width>
-              <height>1080</height>
-              <rate>120.000</rate>
-            </mode>
-          </monitor>
-        </logicalmonitor>
-      </configuration>
-    </monitors>
-  '';
-
   # ---- Autostart -----------------------------------------------------
   environment.etc."xdg/autostart/steam.desktop".text = ''
     [Desktop Entry]
