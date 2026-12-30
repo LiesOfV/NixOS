@@ -11,6 +11,7 @@ in
   # ---- Desktop -------------------------------------------------------
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.autoSuspend = false; # no sleep at the login screen
 
   services.displayManager.autoLogin = {
     enable = true;
@@ -64,9 +65,25 @@ in
         };
 
         # Extensions
-        "org/gnome/shell".enabled-extensions = [
-          "GPaste@gnome-shell-extensions.gnome.org"
-        ];
+        "org/gnome/shell" = {
+          enabled-extensions = [
+            "GPaste@gnome-shell-extensions.gnome.org"
+          ];
+          # Pinned to the dock
+          favorite-apps = [
+            "firefox.desktop"
+            "steam.desktop"
+            "vesktop.desktop"
+            "org.gnome.Nautilus.desktop"
+          ];
+        };
+
+        # Screen off after 10 minutes, never sleep
+        "org/gnome/desktop/session".idle-delay = mkUint32 600;
+        "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
+
+        # No mouse acceleration
+        "org/gnome/desktop/peripherals/mouse".accel-profile = "flat";
 
         "org/gnome/GPaste" = {
           images-support = true;
@@ -79,6 +96,8 @@ in
       };
     }
   ];
+  
+"org/gnome/desktop/screensaver".lock-enabled = false;
 
   # ---- Autostart -----------------------------------------------------
   environment.etc."xdg/autostart/steam.desktop".text = ''
