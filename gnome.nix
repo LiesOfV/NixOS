@@ -84,6 +84,9 @@ in
 
         # No mouse acceleration
         "org/gnome/desktop/peripherals/mouse".accel-profile = "flat";
+        
+        # Don't lock when the screen turns off
+        "org/gnome/desktop/screensaver".lock-enabled = false;
 
         "org/gnome/GPaste" = {
           images-support = true;
@@ -97,7 +100,6 @@ in
     }
   ];
   
-"org/gnome/desktop/screensaver".lock-enabled = false;
 
   # ---- Autostart -----------------------------------------------------
   environment.etc."xdg/autostart/steam.desktop".text = ''
