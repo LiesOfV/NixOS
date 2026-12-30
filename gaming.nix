@@ -39,4 +39,15 @@
     vesktop
     ffmpeg
   ];
+
+  systemd.services.disable-auto-mute = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "sound.target" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      for card in /proc/asound/card[0-9]*; do
+        ${pkgs.alsa-utils}/bin/amixer -c "''${card##*card}" sset "Auto-Mute Mode" Disabled || true
+      done
+    '';
+  };
 }
