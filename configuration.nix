@@ -23,6 +23,12 @@ let
   };
   themeId = "{7b8b9bd0-b432-4d7e-bcf2-0fed554f5ab5}";
 
+  # Startup melody
+  startupSound = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/LiesOfV/NixOS/6ca2a725637c8f85580dd2a7627aded8c666025b/startup.ogg";
+    hash = "sha256-G8EKCP9XoThf0AwSGgOdDQog3OtTSwTAXNHjbbJm14A=";
+  };
+
   # Firefox add-ons
   amo = slug: {
     installation_mode = "force_installed";
@@ -336,6 +342,13 @@ in
   };
 
   # Autostart
+  environment.etc."xdg/autostart/startup-sound.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Startup sound
+    Exec=${pkgs.pipewire}/bin/pw-play ${startupSound}
+  '';
+
   environment.etc."xdg/autostart/steam.desktop".text = ''
     [Desktop Entry]
     Type=Application
