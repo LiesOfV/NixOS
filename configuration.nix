@@ -46,6 +46,8 @@ in
   # Boot information
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # Newest kernel: this board needs drivers missing from the default 6.18.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Packages
   environment.systemPackages = with pkgs; [
