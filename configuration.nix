@@ -195,7 +195,22 @@ in
     user = username;
   };
 
-  # Clipboard
+  # Clipboard. 26.11 ships GPaste 45.5, which does not suit GNOME 51, so build
+  # the newer recipe from unstable. Stops applying once 26.11 has 51 or later.
+  nixpkgs.overlays = [
+    (final: prev: {
+      gpaste =
+        if lib.versionOlder prev.gpaste.version "51" then
+          final.callPackage "${
+            builtins.fetchTarball {
+              url = "https://github.com/NixOS/nixpkgs/archive/2b88390b657598e9995d896b097da0109dfa46a6.tar.gz";
+              sha256 = "0h4akqmcm2gzg0kj45mhgn01vzf650nazk0wmxxp0r8si1hm5l0m";
+            }
+          }/pkgs/by-name/gp/gpaste/package.nix" { }
+        else
+          prev.gpaste;
+    })
+  ];
   programs.gpaste.enable = true;
 
   # Noto Font
@@ -222,6 +237,7 @@ in
           binding = "<Control>bracketright";
         };
 
+        "org/gnome/shell/keybindings".show-screenshot-ui = [ "<Control>bracketleft" "Print" ];
         "org/gnome/shell/keybindings".toggle-application-view = mkEmptyArray type.string;
         "org/gnome/desktop/wm/keybindings".toggle-maximized = [ "<Super>a" ];
 
