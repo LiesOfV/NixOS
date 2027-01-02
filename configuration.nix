@@ -111,7 +111,47 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+
+    # The fifine is only used as a mic: give it a profile list with no outputs.
+    wireplumber.extraConfig."51-fifine-input-only"."monitor.alsa.rules" = [
+      {
+        matches = [
+          { "device.name" = "~alsa_card.usb-.*[Ff][Ii][Ff][Ii][Nn][Ee].*"; }
+          { "device.product.name" = "~.*[Ff]ifine.*"; }
+        ];
+        actions.update-props = {
+          "api.alsa.use-ucm" = false;
+          "device.profile-set" = "input-only.conf";
+        };
+      }
+    ];
   };
+
+  environment.etc."alsa-card-profile/mixer/profile-sets/input-only.conf".text = ''
+    [General]
+    auto-profiles = yes
+
+    [Mapping analog-stereo]
+    device-strings = front:%f
+    channel-map = left,right
+    paths-input = analog-input-mic analog-input
+    direction = input
+    priority = 15
+
+    [Mapping stereo-fallback]
+    device-strings = hw:%f
+    fallback = yes
+    channel-map = front-left,front-right
+    paths-input = analog-input-mic analog-input
+    direction = input
+
+    [Mapping mono-fallback]
+    device-strings = hw:%f
+    fallback = yes
+    channel-map = mono
+    paths-input = analog-input-mic analog-input
+    direction = input
+  '';
 
   # Speaker fix
   systemd.services.disable-auto-mute = {
