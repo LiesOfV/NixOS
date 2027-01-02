@@ -14,7 +14,8 @@ main() {
   echo "==> Installing Google Chrome and Faugus Launcher"
   sudo flatpak install --system -y --or-update flathub \
     com.google.Chrome \
-    io.github.Faugus.faugus-launcher
+    io.github.Faugus.faugus-launcher \
+    net.waterfox.waterfox
 
   echo "==> Installing Ladybird"
   if ! flatpak info org.ladybird.Ladybird >/dev/null 2>&1; then
